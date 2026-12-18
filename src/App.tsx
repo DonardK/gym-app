@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated } from './drawings';
+import { Picture } from './Picture';
 import { todayItems, videoUrl, type Item, type Lang } from './exercises';
 import { makeT, type Key } from './i18n';
 import { dateKey, nextWorkout, today, toggle, type Saved } from './logic';
@@ -78,7 +78,7 @@ export default function App() {
           return (
             <div key={it.id} className={`item${done ? ' ticked' : ''}`}>
               <button className="item-main" onClick={() => setOpen(it.id)}>
-                <Animated id={it.id} size={84} />
+                <Picture id={it.id} size={88} />
                 <span className="item-text">
                   <span className="item-name">{it.name[lang]}</span>
                   <span className="muted">{it.dose[lang]}</span>
@@ -104,7 +104,7 @@ function Detail({ item, lang, t, done, onBack, onTick }: { item: Item; lang: Lan
         <button className="link" onClick={onBack}>{t('common.back')}</button>
         <h1>{item.name[lang]}</h1>
         <p className="dose">{item.dose[lang]}</p>
-        <div className="big-drawing"><Animated id={item.id} /></div>
+        <Picture id={item.id} />
         <h2>{t('howto.setup')}</h2>
         <p>{h.setup}</p>
         <h2>{t('howto.movement')}</h2>

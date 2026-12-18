@@ -61,7 +61,6 @@ li { margin: 6px 0; }
 .item-text { display: flex; flex-direction: column; gap: 2px; }
 .item-name { font-weight: 700; line-height: 1.2; font-size: 18px; }
 .item-text .muted { font-size: 17px; }
-.drawing { display: block; flex-shrink: 0; border-radius: 12px; }
 .tick {
   width: 58px; flex-shrink: 0; border-radius: 16px; border: 3px solid var(--muted);
   background: var(--card); color: var(--line); font-size: 34px; font-weight: 900; cursor: pointer;
@@ -69,5 +68,11 @@ li { margin: 6px 0; }
 .item.ticked .tick { background: var(--good); border-color: var(--good); color: var(--bg); }
 .item.ticked .item-main { opacity: 0.55; }
 
-.big-drawing { margin: 12px 0; }
-.big-drawing .drawing { width: 100%; height: auto; }
+
+.picture { position: relative; display: block; flex-shrink: 0; aspect-ratio: 1; width: 100%; margin: 12px 0; background: #f4f5f7; border-radius: 14px; overflow: hidden; }
+.item .picture { margin: 0; border-radius: 12px; }
+.picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* start position 1.6 s, end position 1.6 s, with a quick 0.2 s flip so there is no ghosted double image */
+.picture img.end { animation: flip 3.6s linear infinite; }
+@keyframes flip { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .picture img.end { animation: none; opacity: 0; } }
